@@ -1,5 +1,4 @@
 # Lifted Action Models Learning from Partial Traces
-[![DOI](https://zenodo.org/badge/734644047.svg)](https://zenodo.org/badge/latestdoi/734644047)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
 This repository contains the official code of the Offline Learning of Action Models (OffLAM) algorithm.
