@@ -1,0 +1,170 @@
+[Info] Reading input action model from file PDDL/domain_input.pddl
+[Info] Initializing uncertain preconditions of pick-up to the maximal superset of preconditions.
+[Info] Initializing uncertain positive effects of pick-up to the maximal superset of possible effects.
+[Info] Initializing uncertain negative effects of pick-up to the maximal superset of possible effects.
+[Info] Initializing uncertain preconditions of put-down to the maximal superset of preconditions.
+[Info] Initializing uncertain positive effects of put-down to the maximal superset of possible effects.
+[Info] Initializing uncertain negative effects of put-down to the maximal superset of possible effects.
+[Info] Initializing uncertain preconditions of stack to the maximal superset of preconditions.
+[Info] Initializing uncertain positive effects of stack to the maximal superset of possible effects.
+[Info] Initializing uncertain negative effects of stack to the maximal superset of possible effects.
+[Info] Initializing uncertain preconditions of unstack to the maximal superset of preconditions.
+[Info] Initializing uncertain positive effects of unstack to the maximal superset of possible effects.
+[Info] Initializing uncertain negative effects of unstack to the maximal superset of possible effects.
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/1_blocksworld_trace
+[Info] Operator pick-up, removing uncertain precondition on(?param_1,?param_1)
+[Info] Operator pick-up, adding certain negative effect handempty()
+[Info] Operator pick-up, removing uncertain negative effect handempty()
+[Info] Operator pick-up, removing uncertain positive effect handempty()
+[Info] Operator pick-up, adding certain negative effect clear(?param_1)
+[Info] Operator pick-up, removing uncertain negative effect clear(?param_1)
+[Info] Operator pick-up, removing uncertain positive effect clear(?param_1)
+[Info] Operator pick-up, removing uncertain positive effect ontable(?param_1)
+[Info] Operator pick-up, removing uncertain positive effect on(?param_1,?param_1)
+[Info] Operator pick-up, removing uncertain negative effect holding(?param_1)
+[Info] Operator stack, removing uncertain precondition on(?param_1,?param_2)
+[Info] Operator stack, removing uncertain precondition holding(?param_2)
+[Info] Operator stack, removing uncertain precondition handempty()
+[Info] Operator stack, removing uncertain precondition ontable(?param_1)
+[Info] Operator stack, removing uncertain precondition on(?param_2,?param_2)
+[Info] Operator stack, removing uncertain precondition on(?param_1,?param_1)
+[Info] Operator stack, removing uncertain precondition clear(?param_1)
+[Info] Operator stack, removing uncertain precondition on(?param_2,?param_1)
+[Info] Operator stack, adding certain positive effect on(?param_1,?param_2)
+[Info] Operator stack, removing uncertain negative effect on(?param_1,?param_2)
+[Info] Operator stack, removing uncertain positive effect on(?param_1,?param_2)
+[Info] Operator stack, adding certain positive effect handempty()
+[Info] Operator stack, removing uncertain negative effect handempty()
+[Info] Operator stack, removing uncertain positive effect handempty()
+[Info] Operator stack, adding certain positive effect clear(?param_1)
+[Info] Operator stack, removing uncertain negative effect clear(?param_1)
+[Info] Operator stack, removing uncertain positive effect clear(?param_1)
+[Info] Operator stack, adding certain negative effect holding(?param_1)
+[Info] Operator stack, removing uncertain negative effect holding(?param_1)
+[Info] Operator stack, removing uncertain positive effect holding(?param_1)
+[Info] Operator stack, adding certain negative effect clear(?param_2)
+[Info] Operator stack, removing uncertain negative effect clear(?param_2)
+[Info] Operator stack, removing uncertain positive effect clear(?param_2)
+[Info] Operator stack, removing uncertain positive effect holding(?param_2)
+[Info] Operator stack, removing uncertain positive effect ontable(?param_1)
+[Info] Operator stack, removing uncertain positive effect on(?param_2,?param_2)
+[Info] Operator stack, removing uncertain positive effect on(?param_1,?param_1)
+[Info] Operator stack, removing uncertain positive effect on(?param_2,?param_1)
+[Info] Operator stack, removing uncertain negative effect ontable(?param_2)
+[Info] Operator pick-up, removing uncertain precondition holding(?param_1)
+[Info] Operator pick-up, adding certain positive effect holding(?param_1)
+[Info] Operator pick-up, removing uncertain positive effect holding(?param_1)
+[Info] Operator pick-up, adding certain negative effect ontable(?param_1)
+[Info] Operator pick-up, removing uncertain negative effect ontable(?param_1)
+[Info] Operator stack, removing uncertain precondition ontable(?param_2)
+[Info] Operator stack, removing uncertain positive effect ontable(?param_2)
+[Info] Operator unstack, removing uncertain precondition on(?param_1,?param_1)
+[Info] Operator unstack, removing uncertain precondition holding(?param_2)
+[Info] Operator unstack, removing uncertain precondition holding(?param_1)
+[Info] Operator unstack, removing uncertain precondition on(?param_2,?param_2)
+[Info] Operator unstack, removing uncertain precondition ontable(?param_1)
+[Info] Operator unstack, removing uncertain precondition clear(?param_2)
+[Info] Operator unstack, adding certain positive effect holding(?param_1)
+[Info] Operator unstack, removing uncertain negative effect holding(?param_1)
+[Info] Operator unstack, removing uncertain positive effect holding(?param_1)
+[Info] Operator unstack, adding certain positive effect clear(?param_2)
+[Info] Operator unstack, removing uncertain negative effect clear(?param_2)
+[Info] Operator unstack, removing uncertain positive effect clear(?param_2)
+[Info] Operator unstack, adding certain negative effect clear(?param_1)
+[Info] Operator unstack, removing uncertain negative effect clear(?param_1)
+[Info] Operator unstack, removing uncertain positive effect clear(?param_1)
+[Info] Operator unstack, adding certain negative effect handempty()
+[Info] Operator unstack, removing uncertain negative effect handempty()
+[Info] Operator unstack, removing uncertain positive effect handempty()
+[Info] Operator unstack, adding certain negative effect on(?param_1,?param_2)
+[Info] Operator unstack, removing uncertain negative effect on(?param_1,?param_2)
+[Info] Operator unstack, removing uncertain positive effect on(?param_1,?param_2)
+[Info] Operator unstack, removing uncertain positive effect on(?param_1,?param_1)
+[Info] Operator unstack, removing uncertain positive effect holding(?param_2)
+[Info] Operator unstack, removing uncertain positive effect on(?param_2,?param_2)
+[Info] Operator unstack, removing uncertain positive effect on(?param_2,?param_1)
+[Info] Operator unstack, removing uncertain positive effect ontable(?param_1)
+[Info] Operator unstack, removing uncertain negative effect ontable(?param_2)
+[Info] Operator put-down, removing uncertain precondition clear(?param_1)
+[Info] Operator put-down, removing uncertain precondition on(?param_1,?param_1)
+[Info] Operator put-down, removing uncertain precondition handempty()
+[Info] Operator put-down, removing uncertain precondition ontable(?param_1)
+[Info] Operator put-down, adding certain positive effect clear(?param_1)
+[Info] Operator put-down, removing uncertain negative effect clear(?param_1)
+[Info] Operator put-down, removing uncertain positive effect clear(?param_1)
+[Info] Operator put-down, adding certain positive effect handempty()
+[Info] Operator put-down, removing uncertain negative effect handempty()
+[Info] Operator put-down, removing uncertain positive effect handempty()
+[Info] Operator put-down, adding certain positive effect ontable(?param_1)
+[Info] Operator put-down, removing uncertain negative effect ontable(?param_1)
+[Info] Operator put-down, removing uncertain positive effect ontable(?param_1)
+[Info] Operator put-down, adding certain negative effect holding(?param_1)
+[Info] Operator put-down, removing uncertain negative effect holding(?param_1)
+[Info] Operator put-down, removing uncertain positive effect holding(?param_1)
+[Info] Operator put-down, removing uncertain positive effect on(?param_1,?param_1)
+[Info] Operator unstack, removing uncertain precondition on(?param_2,?param_1)
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/2_blocksworld_trace
+[Info] Operator unstack, removing uncertain precondition ontable(?param_2)
+[Info] Operator unstack, removing uncertain positive effect ontable(?param_2)
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/3_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/4_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/5_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/6_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/7_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/8_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/9_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/10_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/1_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/2_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/3_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/4_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/5_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/6_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/7_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/8_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/9_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/10_blocksworld_trace
+[Info] Adding forward fictitious predicates to trace: offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/1_blocksworld_trace
+[Info] Adding forward fictitious predicates to trace: offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/2_blocksworld_trace
+[Info] Adding forward fictitious predicates to trace: offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/3_blocksworld_trace
+[Info] Adding forward fictitious predicates to trace: offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/4_blocksworld_trace
+[Info] Adding forward fictitious predicates to trace: offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/5_blocksworld_trace
+[Info] Adding forward fictitious predicates to trace: offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/6_blocksworld_trace
+[Info] Adding forward fictitious predicates to trace: offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/7_blocksworld_trace
+[Info] Adding forward fictitious predicates to trace: offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/8_blocksworld_trace
+[Info] Adding forward fictitious predicates to trace: offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/9_blocksworld_trace
+[Info] Adding forward fictitious predicates to trace: offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/10_blocksworld_trace
+Time for filling (forward): 0.0010048330295830965
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/1_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/2_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/3_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/4_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/5_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/6_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/7_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/8_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/9_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/10_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/1_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/2_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/3_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/4_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/5_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/6_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/7_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/8_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/9_blocksworld_trace
+[Info] Processing trace offlam/Analysis/Input traces/OffLAM/blocksworld/partial_states/0.9/10_blocksworld_trace
+Time for learning: 0.004945874912664294
+Time for checking consistency: 0.0002839169465005398
+
+
+
+Number of processed traces: 10
+Total CPU time: 0.039996542036533356
+
+
+ Iter |Real_precs|Learn_precs|Real_pos|Learn_pos|Real_neg|Learn_neg|Ins_pre|Del_pre|Ins_pos|Del_pos|Ins_neg|Del_neg|Precs_recall|Pos_recall|Neg_recall|Precs_precision|Pos_precision|Neg_precision|Tot_recall|Tot_precision
+  0   |    9     |     9     |   9    |    9    |   9    |    9    |   0   |   0   |   0   |   0   |   0   |   0   |    1.00    |   1.00   |   1.00   |     1.00      |    1.00     |    1.00     |   1.00   |    1.00     
+
+
