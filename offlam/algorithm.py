@@ -243,7 +243,9 @@ def fill_fictitious(l, filled_traces):
 
 def learn(domain_path: str,
           trace_paths: List[str],
-          online_eval: bool = False):
+          online_eval: bool = False,
+          return_traces: bool = False,
+          infer_actions: bool = False):
 
     now = default_timer()
 
@@ -252,7 +254,7 @@ def learn(domain_path: str,
     traces = [l.parse_trace(t) for t in trace_paths]
     [t.set_objects(l.action_model) for t in traces]
 
-    filled_traces = learn_from_traces(l, traces, trace_paths, greedy=True)
+    filled_traces = learn_from_traces(l, traces, trace_paths, greedy=not infer_actions)
 
     trace_modified = True
     while trace_modified:
@@ -261,7 +263,7 @@ def learn(domain_path: str,
         print(f'Time for filling (forward): {default_timer() - start}')
 
         start = default_timer()
-        filled_traces = learn_from_traces(l, filled_traces, trace_paths, greedy=True)
+        filled_traces = learn_from_traces(l, filled_traces, trace_paths, greedy=not infer_actions)
         print(f'Time for learning: {default_timer() - start}')
 
         start = default_timer()
@@ -285,5 +287,9 @@ def learn(domain_path: str,
 
     # Clean PDDL files
     shutil.rmtree("PDDL")
+
+    if return_traces:
+        post_processed_traces = [l.post_process_trace(l.action_model, trace) for trace in filled_traces]
+        return model, [str(trace) for trace in post_processed_traces]
 
     return model
