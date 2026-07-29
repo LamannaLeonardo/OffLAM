@@ -5,6 +5,9 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools.packages.find]
 include = ["offlam", "offlam.*"]
 
+[tool.setuptools.package-data]
+offlam = ["Util/Grounding/linux/*", "Util/Grounding/macos/*"]
+
 [tool.setuptools.dynamic]
 dependencies = {file = ["requirements.txt"]}
 
