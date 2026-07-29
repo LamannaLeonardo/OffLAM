@@ -2,6 +2,7 @@ import copy
 import itertools
 import logging
 import os
+import platform
 import re
 import subprocess
 from collections import defaultdict
@@ -114,6 +115,12 @@ class Learner:
                 del post_processed_obs.negative_literals[fict_pred]
 
         return post_processed_obs
+
+    def post_process_trace(self, action_model, trace):
+        post_processed_trace = copy.deepcopy(trace)
+        post_processed_trace.observations = [self.post_process_obs(action_model, obs)
+                                              for obs in trace.observations]
+        return post_processed_trace
 
     def post_process_action_model(self, action_model):
 
@@ -411,7 +418,7 @@ class Learner:
     def compute_possible_actions(self, trace_objects, action_model, eff_pos, eff_neg, next_positive, next_negative):
 
         action_model_dummy = ActionModel()
-        action_model_dummy.types_hierarchy = action_model_dummy.read_object_types_hierarchy("PDDL/domain_input.pddl")
+        action_model_dummy.types_hierarchy = action_model_dummy.read_object_types_hierarchy(action_model.input_file)
         action_model_dummy.predicates = []
 
         become_pos_names = [p.split('(')[0] for p in eff_pos]
@@ -532,7 +539,7 @@ class Learner:
             action_model_dummy.predicates.append('dummy()')
 
             # To get correct domain name
-            action_model_dummy.input_file = 'PDDL/domain_input.pddl'
+            action_model_dummy.input_file = action_model.input_file
 
             action_model_dummy.write('PDDL/domain_tmp.pddl', precs_uncertain=False, eff_neg_uncertain=False, eff_pos_uncertain=False)
 
@@ -545,12 +552,44 @@ class Learner:
 
             self.parser.write_pddl_state(trace_objects, Observation(dummy_literals), domain_name, 'PDDL/facts_tmp.pddl')
 
-            bash_command = ["./Util/Grounding/Instantiate", "PDDL/domain_tmp.pddl", "PDDL/facts_tmp.pddl"]
+            grounder_binaries = {
+                'Linux': './Util/Grounding/linux/Instantiate',
+                'Darwin': './Util/Grounding/macos/Instantiate',
+            }
+            system = platform.system()
+            if system not in grounder_binaries:
+                raise RuntimeError(
+                    f"No bundled grounder binary for platform '{system}'. Get a build for your platform "
+                    f"from https://github.com/KCL-Planning/VAL and add it under offlam/Util/Grounding/."
+                )
 
-            process = subprocess.run(bash_command, capture_output=True)
+            bash_command = [grounder_binaries[system], "PDDL/domain_tmp.pddl", "PDDL/facts_tmp.pddl"]
+
+            try:
+                process = subprocess.run(bash_command, capture_output=True)
+            except OSError as e:
+                raise RuntimeError(
+                    f"Failed to run grounder binary '{bash_command[0]}' for platform '{system}'. "
+                    f"Get a build for your platform from https://github.com/KCL-Planning/VAL and replace "
+                    f"'{bash_command[0]}' with it."
+                ) from e
+
+            if process.returncode != 0:
+                raise RuntimeError(
+                    f"Grounder command {bash_command} exited with code {process.returncode}. "
+                    f"stderr: {process.stderr.decode(errors='replace')}"
+                )
+
             output = str(process.stdout).split('\\n')
 
-            all_actions = re.findall(r"\([^()]*\)", re.findall(r"so far.*literals", "".join(output))[0])
+            matches = re.findall(r"so far.*literals", "".join(output))
+            if not matches:
+                raise RuntimeError(
+                    f"Grounder command {bash_command} did not produce the expected output. "
+                    f"stdout: {process.stdout.decode(errors='replace')}"
+                )
+
+            all_actions = re.findall(r"\([^()]*\)", matches[0])
             all_actions = [a[1:-1].split() for a in all_actions]
             all_actions = {f"({a[0].rsplit('_', 1)[0]} {' '.join(a[1:])})" for a in all_actions}
 

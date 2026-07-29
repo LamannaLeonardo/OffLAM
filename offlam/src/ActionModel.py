@@ -575,7 +575,7 @@ class ActionModel:
             f.write("\n)")
 
             # Write constants
-            if len(self.constants) > 0:
+            if self.constants is not None and len(self.constants) > 0:
                 f.write("\n(:constants")
                 [f.write(f"\n{' '.join(v)} - {k}") for k, v in self.constants.items()]
                 f.write("\n)\n")
