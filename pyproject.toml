@@ -10,7 +10,7 @@ dependencies = {file = ["requirements.txt"]}
 
 [project]
 name = "offlam"
-version = "1.0.0"
+version = "1.0.1"
 dynamic = ["dependencies"]
 requires-python = ">=3.8"
 authors = [
@@ -19,7 +19,7 @@ authors = [
 maintainers = [
   {name = "Leonardo Lamanna", email = "llamanna@fbk.eu"}
 ]
-description = "Action Model Learning from Noisy Traces: a Probabilistic Approach."
+description = "Lifted Action Models Learning from Partial Traces."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICEN[CS]E.*"]
