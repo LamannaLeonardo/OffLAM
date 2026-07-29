@@ -17,7 +17,7 @@ class Trace:
 
         for obs, act in zip(self.observations[:-1], self.actions):
             trace += f"\n\n(:state {str(obs)})"
-            if act is not None:
+            if type(act) == Action:
                 trace += f"\n\n(:action {str(act)})"
 
         trace += f"\n\n(:state {str(self.observations[-1])})"
