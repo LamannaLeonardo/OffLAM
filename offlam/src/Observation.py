@@ -30,9 +30,9 @@ class Observation:
         pos_literals = ["({} {})".format(p.split('(')[0], " ".join(p.split('(')[1][:-1].split(',')))
                         if len([o for o in p.split('(')[1][:-1].split(',')
                                 if o != '']) > 0 else "({})".format(p.split('(')[0].strip())
-                        for p in self.positive_literals]
+                        for p in positive_literals]
         # neg_literals = [p.replace('not_', '') for p in self.negative_literals]
-        neg_literals = [p[4:] for p in self.negative_literals]
+        neg_literals = [p[4:] for p in negative_literals]
         neg_literals = ["(not ({} {}))".format(p.split('(')[0], " ".join(p.split('(')[1][:-1].split(',')))
                         if len([o for o in p.split('(')[1][:-1].split(',') if o != '']) > 0
                         else "({})".format(p.split('(')[0].strip())
