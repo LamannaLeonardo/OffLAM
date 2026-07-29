@@ -19,6 +19,9 @@ from offlam.src.Trace import Trace
 from offlam.Util import metrics
 from offlam.Util.PddlParser import PddlParser
 
+GROUNDING_DIR = os.path.normpath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'Util', 'Grounding'))
+
 template = "{Iter:^6}|{Real_precs:^10}|{Learn_precs:^11}|{Real_pos:^8}|{Learn_pos:^9}" \
            "|{Real_neg:^8}|{Learn_neg:^9}|{Ins_pre:^7}|{Del_pre:^7}|{Ins_pos:^7}|{Del_pos:^7}" \
            "|{Ins_neg:^7}|{Del_neg:^7}|{Precs_recall:^12}|{Pos_recall:^10}|{Neg_recall:^10}" \
@@ -553,8 +556,8 @@ class Learner:
             self.parser.write_pddl_state(trace_objects, Observation(dummy_literals), domain_name, 'PDDL/facts_tmp.pddl')
 
             grounder_binaries = {
-                'Linux': './Util/Grounding/linux/Instantiate',
-                'Darwin': './Util/Grounding/macos/Instantiate',
+                'Linux': os.path.join(GROUNDING_DIR, 'linux', 'Instantiate'),
+                'Darwin': os.path.join(GROUNDING_DIR, 'macos', 'Instantiate'),
             }
             system = platform.system()
             if system not in grounder_binaries:
