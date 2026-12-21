@@ -245,7 +245,8 @@ def learn(domain_path: str,
           trace_paths: List[str],
           online_eval: bool = False,
           return_traces: bool = False,
-          infer_actions: bool = False):
+          infer_actions: bool = False,
+          return_uncertain: bool = False):
 
     now = default_timer()
 
@@ -288,8 +289,16 @@ def learn(domain_path: str,
     # Clean PDDL files
     shutil.rmtree("PDDL")
 
+    outputs = [model]
+
     if return_traces:
         post_processed_traces = [l.post_process_trace(l.action_model, trace) for trace in filled_traces]
-        return model, [str(trace) for trace in post_processed_traces]
+        outputs.append([str(trace) for trace in post_processed_traces])
 
-    return model
+    if return_uncertain:
+        # Certain effects may also appear as uncertain after merging fictitious predicates
+        outputs.append({op.operator_name: {'add_uncertain': sorted(set(op.eff_pos_uncert) - op.eff_pos_cert),
+                                           'del_uncertain': sorted(set(op.eff_neg_uncert) - op.eff_neg_cert)}
+                        for op in post_processed_action_model.operators})
+
+    return tuple(outputs) if len(outputs) > 1 else model
