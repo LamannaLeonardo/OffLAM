@@ -44,10 +44,10 @@ class Trace:
 
         for i in range(len(self.observations)):
             obs = self.observations[i]
-            # Remove predicate from positive literals
+            # Remove predicate from positive and negative literals, it may be missing if it has never been observed
             for p in predicates:
-                obs.positive_literals.pop(p.split('(')[0])
-                obs.negative_literals.pop(p.split('(')[0])
+                obs.positive_literals.pop(p.split('(')[0], None)
+                obs.negative_literals.pop(p.split('(')[0], None)
 
 
     def write(self, file):
