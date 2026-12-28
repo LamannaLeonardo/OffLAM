@@ -15,6 +15,7 @@ class ActionModel:
         self.types_hierarchy = None
         self.operators = None
         self.predicates = None
+        self.input_predicate_names = set()
         self.ground_actions = defaultdict(list)
         self.ground_action_labels = set()
         self.constants = None
@@ -33,6 +34,7 @@ class ActionModel:
         self.constants = self.read_constants(f_name)
         self.operators = self.read_operators(f_name)
         self.predicates = self.read_predicates(f_name)
+        self.input_predicate_names = {p.split('(')[0] for p in self.predicates}
 
     def empty(self):
         for o in self.operators:
@@ -208,7 +210,7 @@ class ActionModel:
 
                 # Read operator certain effects
                 op_effects_row = re.findall(r":effect(.*?)(?:action|$)", action_schema)[0]
-                eff_neg_cert = {e.strip()[1:-1].replace('not', '', 1).strip() for e in re.findall(r"\(not[^)]*\)\)", op_effects_row)
+                eff_neg_cert = {e.strip()[1:-1].replace('not', '', 1).strip() for e in re.findall(r"\(not\s*\([^)]*\)\)", op_effects_row)
                                   if not len(e.replace('(and', '').replace(')', '').strip()) == 0}
                 eff_pos_cert = {e.strip() for e in re.findall(r"\([^()]*\)", op_effects_row)
                                   if e not in eff_neg_cert and not len(e.replace('(and', '').replace(')', '').replace('(', '').strip()) == 0}
@@ -251,7 +253,7 @@ class ActionModel:
 
                 # Read operator uncertain effects
                 op_effects_row = re.findall(r":effect(.*?)(?:action|$)", action_schema)[0]
-                eff_neg_uncert = {e.strip()[1:-1].replace('not', '', 1).strip() for e in re.findall(r"\(not[^)]*\)\)", op_effects_row)
+                eff_neg_uncert = {e.strip()[1:-1].replace('not', '', 1).strip() for e in re.findall(r"\(not\s*\([^)]*\)\)", op_effects_row)
                                   if not len(e.replace('(and', '').replace(')', '').strip()) == 0}
                 eff_pos_uncert = {e.strip() for e in re.findall(r"\([^()]*\)", op_effects_row)
                                   if e not in eff_neg_cert and not len(e.replace('(and', '').replace(')', '').strip()) == 0}
@@ -718,6 +720,26 @@ class ActionModel:
 
             [f.write("\n\n{}".format(action_schema)) for action_schema in all_action_schema]
             f.write("\n)")
+
+
+    def get_fictitious_predicates(self):
+        """
+        Get the names of the fictitious predicates, grouped by the name of the input predicate they have been split from,
+        e.g. {'on': {'a_on', 'b_on'}}. A predicate can be split several times, e.g. 'on' into 'a_on', 'a_b_on', 'b_b_on'
+        :return: dictionary from input predicate names to the sets of their fictitious predicate names
+        """
+
+        fict_preds = defaultdict(set)
+        for pred_name in [p.split('(')[0] for p in self.predicates]:
+
+            original_pred = pred_name
+            while original_pred not in self.input_predicate_names and original_pred.startswith(('a_', 'b_')):
+                original_pred = original_pred[2:]
+
+            if original_pred != pred_name:
+                fict_preds[original_pred].add(pred_name)
+
+        return fict_preds
 
 
     def remove_predicate(self, pred):

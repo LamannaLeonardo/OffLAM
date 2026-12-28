@@ -73,25 +73,22 @@ class Learner:
 
     def post_process_obs(self, action_model, obs):
         post_processed_obs = copy.deepcopy(obs)
-        all_fict_preds = [p.split('(')[0] for p in action_model.predicates if p[1:].startswith('_')]
-
-        all_original_preds = list({"_".join([el for el in p.split('_') if len(el) > 1]) for p in all_fict_preds})
+        all_fict_preds = action_model.get_fictitious_predicates()
 
         obs_positive_literals = set.union(*post_processed_obs.positive_literals.values())
         obs_negative_literals = set.union(*post_processed_obs.negative_literals.values())
 
         obs_positive_split = {original_pred: [p[:-1].split('(') for p in obs_positive_literals
-                                              if p.split('(')[0].endswith(f'_{original_pred}')]
-                              for original_pred in all_original_preds}
+                                              if p.split('(')[0] in fict_preds]
+                              for original_pred, fict_preds in all_fict_preds.items()}
 
         obs_negative_split = defaultdict(lambda: defaultdict(set))
         [obs_negative_split[original_pred][p[4:-1].split('(')[1]].add(p[4:-1].split('(')[0])
-         for original_pred in all_original_preds
+         for original_pred, fict_preds in all_fict_preds.items()
          for p in obs_negative_literals
-         if p.split('(')[0].endswith(f'_{original_pred}') ]
+         if p[4:].split('(')[0] in fict_preds]
 
-        for original_pred in all_original_preds:
-            fict_preds = {p for p in all_fict_preds if p.endswith(f"_{original_pred}")}
+        for original_pred, fict_preds in all_fict_preds.items():
 
             pos_objs_comb = {p[1] for p in obs_positive_split[original_pred]}
 
@@ -111,7 +108,7 @@ class Learner:
                 if fict_preds.issubset(obs_negative_split[original_pred][obj_comb]):
                     original_neg = f"not_{original_pred}({obj_comb})"
 
-                    post_processed_obs.negative_literals[original_neg.split('(')[0]].add(original_neg)
+                    post_processed_obs.negative_literals[original_pred].add(original_neg)
 
             for fict_pred in fict_preds:
                 del post_processed_obs.positive_literals[fict_pred]
@@ -142,9 +139,7 @@ class Learner:
                                                           precs_uncert={p for p in op.precs_uncert})
                                                  for op in action_model.operators]
 
-        all_fict_preds = defaultdict(set)
-        [all_fict_preds["_".join([el for el in p.split('(')[0].split('_') if len(el) > 1])].add(p.split('(')[0])
-         for p in post_processed_action_model.predicates if p[1] == '_']
+        all_fict_preds = action_model.get_fictitious_predicates()
 
         for original_pred, fict_preds in all_fict_preds.items():
 
@@ -153,7 +148,7 @@ class Learner:
                 # Replace certain preconditions
                 precs_cert_fict = {p for p in op.precs_cert if p.split('(')[0] in fict_preds}
                 if len(precs_cert_fict) > 0:
-                    original_precs = {p[p.find(original_pred):] for p in precs_cert_fict}
+                    original_precs = {f"{original_pred}({p.split('(')[1]}" for p in precs_cert_fict}
                     op.precs_cert |= original_precs
 
                 op.precs_cert -= precs_cert_fict
@@ -162,18 +157,18 @@ class Learner:
                 precs_uncert_fict = {p for p in op.precs_uncert if p.split('(')[0] in fict_preds}
 
                 if len(precs_uncert_fict) > 0:
-                    original_precs = {p[p.find(original_pred):] for p in precs_uncert_fict}
+                    original_precs = {f"{original_pred}({p.split('(')[1]}" for p in precs_uncert_fict}
                     op.precs_uncert |= original_precs
 
                 op.precs_uncert -= precs_uncert_fict
 
                 # Replace certain positive effects
                 op_params_comb = {p.split('(')[1][:-1] for p in op.eff_pos_cert
-                                  if p.split('(')[0].endswith(f'_{original_pred}')}
+                                  if p.split('(')[0] in fict_preds}
                 for param_comb in op_params_comb:
 
                     if fict_preds.issubset({p.split('(')[0] for p in op.eff_pos_cert if p.endswith(f"{param_comb})")}):
-                        original_effs_pos = {p[p.find(original_pred):] for p in op.eff_pos_cert if p.split('(')[0] in fict_preds
+                        original_effs_pos = {f"{original_pred}({p.split('(')[1]}" for p in op.eff_pos_cert if p.split('(')[0] in fict_preds
                                              and p.endswith(f"{param_comb})")}
                         op.eff_pos_cert |= original_effs_pos
 
@@ -182,7 +177,7 @@ class Learner:
                 # Replace uncertain positive effects
                 if len([p for p in op.eff_pos_uncert if p.split('(')[0] in fict_preds]) > 0:
 
-                    original_effs_pos = {p[p.find(original_pred):] for p in op.eff_pos_uncert if p.split('(')[0] in fict_preds}
+                    original_effs_pos = {f"{original_pred}({p.split('(')[1]}" for p in op.eff_pos_uncert if p.split('(')[0] in fict_preds}
                     op.eff_pos_uncert |= original_effs_pos
 
                 op.eff_pos_uncert = {p for p in op.eff_pos_uncert if p.split('(')[0] not in fict_preds}
@@ -192,16 +187,16 @@ class Learner:
                 original_op = [o for o in action_model.operators if o.operator_name == op.operator_name][0]
 
                 if len([p for p in original_op.eff_pos_cert if p.split('(')[0] in fict_preds]) > 0:
-                    original_effs_pos = {p[p.find(original_pred):] for p in original_op.eff_pos_cert if p.split('(')[0] in fict_preds}
+                    original_effs_pos = {f"{original_pred}({p.split('(')[1]}" for p in original_op.eff_pos_cert if p.split('(')[0] in fict_preds}
 
                     op.eff_pos_uncert |= {p for p in original_effs_pos if p not in op.eff_pos_cert}
 
                 # Replace certain negative effects
                 op_params_comb = {p.split('(')[1][:-1] for p in op.eff_neg_cert
-                                  if p.split('(')[0].endswith(f'_{original_pred}')}
+                                  if p.split('(')[0] in fict_preds}
                 for param_comb in op_params_comb:
                     if fict_preds.issubset({p.split('(')[0] for p in op.eff_neg_cert if p.endswith(f"{param_comb})")}):
-                        original_effs_neg = {p[p.find(original_pred):] for p in op.eff_neg_cert if p.split('(')[0] in fict_preds
+                        original_effs_neg = {f"{original_pred}({p.split('(')[1]}" for p in op.eff_neg_cert if p.split('(')[0] in fict_preds
                                              and p.endswith(f"{param_comb})")}
                         op.eff_neg_cert |= original_effs_neg
 
@@ -209,7 +204,7 @@ class Learner:
 
                 # Replace uncertain negative effects
                 if len([p for p in op.eff_neg_uncert if p.split('(')[0] in fict_preds]) > 0:
-                    original_effs_neg = {p[p.find(original_pred):] for p in op.eff_neg_uncert if p.split('(')[0] in fict_preds}
+                    original_effs_neg = {f"{original_pred}({p.split('(')[1]}" for p in op.eff_neg_uncert if p.split('(')[0] in fict_preds}
                     op.eff_neg_uncert |= original_effs_neg
 
                 # Add uncertain negative effects whether some of their fictitious predicates (but not all) are in
@@ -217,7 +212,7 @@ class Learner:
                 original_op = [o for o in action_model.operators if o.operator_name == op.operator_name][0]
 
                 if len([p for p in original_op.eff_neg_cert if p.split('(')[0] in fict_preds]) > 0:
-                    original_effs_neg = {p[p.find(original_pred):] for p in original_op.eff_neg_cert if p.split('(')[0] in fict_preds}
+                    original_effs_neg = {f"{original_pred}({p.split('(')[1]}" for p in original_op.eff_neg_cert if p.split('(')[0] in fict_preds}
                     op.eff_neg_uncert |= {p for p in original_effs_neg if p not in op.eff_neg_cert}
 
                 op.eff_neg_uncert = {p for p in op.eff_neg_uncert if p.split('(')[0] not in fict_preds}
@@ -325,7 +320,7 @@ class Learner:
 
             neg_literals_count = 0
             for s in states:
-                neg_literals = [e.strip()[1:-1].replace('not', '', 1).strip() for e in re.findall(r"\(not[^)]*\)\)", s)
+                neg_literals = [e.strip()[1:-1].replace('not', '', 1).strip() for e in re.findall(r"\(not\s*\([^)]*\)\)", s)
                                   if not len(e.replace('(and', '').replace(')', '').strip()) == 0]
                 # Set of negative literals, for a constant-time membership test on states with many literals
                 neg_literals_set = set(neg_literals)
@@ -336,7 +331,7 @@ class Learner:
                 neg_literals = [f"not_{l.strip()[1:-1].split()[0]}({f','.join([o for o in l.strip()[1:-1].split()[1:] if o != ''])})"
                                 for l in neg_literals]
 
-                trace_observations.append(Observation(pos_literals + neg_literals))
+                trace_observations.append(Observation(pos_literals, neg_literals))
 
                 neg_literals_count += len(neg_literals)
 
@@ -1032,7 +1027,7 @@ class Learner:
                     action_prec = action_prec.replace(f'{param},', f'{action_obj},')
                     action_prec = action_prec.replace(f'{param})', f'{action_obj})')
 
-                if action_prec not in prev_observation:
+                if action_prec not in prev_observation.positive_literals[action_prec.split('(')[0]]:
                     prev_observation.add_positive(action_prec)
 
     def get_common_eff_pos(self, possible_actions, effects_pos, action_model):
@@ -1377,7 +1372,7 @@ class Learner:
 
         for ground_eff_pos in prev_action.eff_pos_cert:
 
-            if ground_eff_pos not in next_observation:
+            if ground_eff_pos not in next_observation.positive_literals[ground_eff_pos.split('(')[0]]:
 
                 # Check inconsistent effects due to ambiguous parameters binding, e.g. in the hanoi domain,
                 # action move(disk1,peg1,peg1) generates the inconsistent literals not_on(disk1, peg1)
@@ -1394,7 +1389,7 @@ class Learner:
                 # action move(disk1,peg1,peg1) generates the inconsistent literals not_on(disk1, peg1)
                 # and on(disk1, peg1), since peg1 is both the second and third parameter. If such an action
                 # can be executed, then we solve the inconsistency by keeping only the positive effect.
-                if ground_eff_neg not in next_observation:
+                if ground_eff_neg not in next_observation.positive_literals[ground_eff_neg.split('(')[0]]:
                     next_observation.add_negative(f"not_{ground_eff_neg}")
 
     def eval_log(self, evaluated_model=None):

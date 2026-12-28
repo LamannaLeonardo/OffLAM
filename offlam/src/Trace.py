@@ -64,7 +64,7 @@ class Trace:
                                 for l in observed_pos]
                 literals_neg = ["(not ({} {}))".format(l.split('(')[0], " ".join(l.split('(')[1][:-1].split(',')))
                                 if len([o for o in l.split('(')[1][:-1].split(',') if o != '']) > 0 else "(not ({}))".format(l.split('(')[0].strip())
-                                for l in observed_neg]
+                                for l in [n[4:] for n in observed_neg]]
 
                 f.write(f"\n\n(:state {' '.join(literals_pos + literals_neg)})")
 
