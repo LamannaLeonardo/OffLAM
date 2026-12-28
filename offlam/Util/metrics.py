@@ -271,9 +271,9 @@ def action_model_eff_neg_predictions(evaluated_model):
             op_name = schema.split()[1]
             all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-            cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+            cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
             cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
-                              if el not in [el.replace("(not","").strip()[:-1] for el in cur_neg_effect]
+                              if el not in [el.replace("(not", "", 1).strip()[:-1] for el in cur_neg_effect]
                               and "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
 
             learned_action_eff_neg[op_name] = cur_neg_effect
@@ -298,9 +298,9 @@ def action_model_eff_neg_predictions(evaluated_model):
 
                 all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-                cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+                cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
                 cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
-                                  if el not in [el.replace("(not", "").strip()[:-1] for el in cur_neg_effect]
+                                  if el not in [el.replace("(not", "", 1).strip()[:-1] for el in cur_neg_effect]
                                   and "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
 
                 for k in range(len(cur_neg_effect)):
@@ -366,9 +366,9 @@ def action_model_eff_neg_predictions_with_uncert(uncert_neg_eff):
             op_name = schema.split()[1]
             all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-            cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+            cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
             cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
-                              if el not in [el.replace("(not","").strip()[:-1] for el in cur_neg_effect]
+                              if el not in [el.replace("(not", "", 1).strip()[:-1] for el in cur_neg_effect]
                               and "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
 
             learned_action_eff_neg[op_name] = cur_neg_effect + ["(not {})".format(el) for el in uncert_neg_eff[op_name]]
@@ -393,9 +393,9 @@ def action_model_eff_neg_predictions_with_uncert(uncert_neg_eff):
 
                 all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-                cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+                cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
                 cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
-                                  if el not in [el.replace("(not", "").strip()[:-1] for el in cur_neg_effect]
+                                  if el not in [el.replace("(not", "", 1).strip()[:-1] for el in cur_neg_effect]
                                   and "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
 
                 for k in range(len(cur_neg_effect)):
@@ -457,7 +457,7 @@ def action_model_eff_pos_predictions(evaluated_model):
             op_name = schema.split()[1]
             all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-            cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+            cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
 
             cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff) if "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
 
@@ -489,7 +489,7 @@ def action_model_eff_pos_predictions(evaluated_model):
 
                 all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-                cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+                cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
 
                 cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
                                   if "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
@@ -568,14 +568,14 @@ def action_model_eff_predictions(evaluated_model):
             op_name = schema.split()[1]
             all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-            cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+            cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
 
             cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
                               if "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
 
             for neg in cur_neg_effect:
-                if neg.replace("(not", "").strip()[:-1] in cur_pos_effect:
-                    cur_pos_effect.remove(neg.replace("(not", "").strip()[:-1])
+                if neg.replace("(not", "", 1).strip()[:-1] in cur_pos_effect:
+                    cur_pos_effect.remove(neg.replace("(not", "", 1).strip()[:-1])
             # cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
             #                   if el not in [el.replace("(not","").strip()[:-1] for el in cur_neg_effect]
             #                   and "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
@@ -602,15 +602,15 @@ def action_model_eff_predictions(evaluated_model):
 
                 all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-                cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+                cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
 
 
                 cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
                                   if "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
 
                 for neg in cur_neg_effect:
-                    if neg.replace("(not", "").strip()[:-1] in cur_pos_effect:
-                        cur_pos_effect.remove(neg.replace("(not", "").strip()[:-1])
+                    if neg.replace("(not", "", 1).strip()[:-1] in cur_pos_effect:
+                        cur_pos_effect.remove(neg.replace("(not", "", 1).strip()[:-1])
                 # cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
                 #                   if el not in [el.replace("(not", "").strip()[:-1] for el in cur_neg_effect]
                 #                   and "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
@@ -676,14 +676,14 @@ def action_model_eff_predictions_with_uncertain_neg(uncert_neg_eff):
             op_name = schema.split()[1]
             all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-            cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+            cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
 
             cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
                               if "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
 
             for neg in cur_neg_effect:
-                if neg.replace("(not", "").strip()[:-1] in cur_pos_effect:
-                    cur_pos_effect.remove(neg.replace("(not", "").strip()[:-1])
+                if neg.replace("(not", "", 1).strip()[:-1] in cur_pos_effect:
+                    cur_pos_effect.remove(neg.replace("(not", "", 1).strip()[:-1])
             # cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
             #                   if el not in [el.replace("(not","").strip()[:-1] for el in cur_neg_effect]
             #                   and "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
@@ -710,15 +710,15 @@ def action_model_eff_predictions_with_uncertain_neg(uncert_neg_eff):
 
                 all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-                cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+                cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
 
 
                 cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
                                   if "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
 
                 for neg in cur_neg_effect:
-                    if neg.replace("(not", "").strip()[:-1] in cur_pos_effect:
-                        cur_pos_effect.remove(neg.replace("(not", "").strip()[:-1])
+                    if neg.replace("(not", "", 1).strip()[:-1] in cur_pos_effect:
+                        cur_pos_effect.remove(neg.replace("(not", "", 1).strip()[:-1])
                 # cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
                 #                   if el not in [el.replace("(not", "").strip()[:-1] for el in cur_neg_effect]
                 #                   and "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
@@ -1138,7 +1138,7 @@ def action_model_eff_pos_size(evaluated_model):
             op_name = schema.split()[1]
             all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-            cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+            cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
 
             cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
                               if "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
@@ -1171,7 +1171,7 @@ def action_model_eff_pos_size(evaluated_model):
 
                 all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-                cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+                cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
 
 
                 cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
@@ -1235,7 +1235,7 @@ def action_model_eff_neg_size(evaluated_model):
             op_name = schema.split()[1]
             all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-            cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+            cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
             # cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
             #                   if el not in [el.replace("(not","").strip()[:-1] for el in cur_neg_effect]
             #                   and "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
@@ -1262,7 +1262,7 @@ def action_model_eff_neg_size(evaluated_model):
 
                 all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-                cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+                cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
                 # cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
                 #                   if el not in [el.replace("(not", "").strip()[:-1] for el in cur_neg_effect]
                 #                   and "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
@@ -1326,7 +1326,7 @@ def action_model_eff_pos_statistics(evaluated_model):
             op_name = schema.split()[1]
             all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-            cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+            cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
 
             cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
                               if "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
@@ -1360,7 +1360,7 @@ def action_model_eff_pos_statistics(evaluated_model):
 
                 all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-                cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+                cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
 
 
                 cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
@@ -1426,7 +1426,7 @@ def action_model_eff_neg_statistics(evaluated_model):
             op_name = schema.split()[1]
             all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-            cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+            cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
             # cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
             #                   if el not in [el.replace("(not","").strip()[:-1] for el in cur_neg_effect]
             #                   and "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
@@ -1453,7 +1453,7 @@ def action_model_eff_neg_statistics(evaluated_model):
 
                 all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-                cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+                cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
                 # cur_pos_effect = [el for el in re.findall(r"\([^()]*\)", all_eff)
                 #                   if el not in [el.replace("(not", "").strip()[:-1] for el in cur_neg_effect]
                 #                   and "".join(el.split()) != "(and)" and "".join(el.split()) != "()"]
@@ -1517,7 +1517,7 @@ def action_model_eff_neg_statistics_with_uncertain(uncert_neg_eff):
             op_name = schema.split()[1]
             all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-            cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+            cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
 
             learned_action_eff_neg[op_name] = cur_neg_effect + ["(not {})".format(el) for el in uncert_neg_eff[op_name]]
 
@@ -1535,7 +1535,7 @@ def action_model_eff_neg_statistics_with_uncertain(uncert_neg_eff):
 
                 all_eff = re.findall(r":effect.*", schema)[0].strip()[:-1].strip()
 
-                cur_neg_effect = re.findall(r"\(not[^)]*\)\)", all_eff)
+                cur_neg_effect = re.findall(r"\(not\s*\([^)]*\)\)", all_eff)
 
                 for k in range(len(cur_neg_effect)):
 

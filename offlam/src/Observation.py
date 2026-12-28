@@ -3,12 +3,22 @@ from collections import defaultdict
 
 class Observation:
 
-    def __init__(self, literals):
+    def __init__(self, literals, negative_literals=None):
+        """
+        Create an observation from its literals. Negative literals have the prefix not_, e.g. not_on(a,b).
+        :param literals: list of positive literals, and of negative ones if negative_literals is not provided
+        :param negative_literals: list of negative literals. It must be provided if the name of a predicate starts with
+        not_, since such a positive literal cannot be distinguished from a negative one by its prefix
+        """
 
-        positive_literals = {l for l in literals if not l.startswith('not_')}
-        negative_literals = {l for l in literals if l.startswith('not_')}
-        positive_literals_names = {l.split('(')[0] for l in literals if not l.startswith('not_')}
-        negative_literals_names = {l[4:].split('(')[0] for l in literals if l.startswith('not_')}
+        if negative_literals is None:
+            negative_literals = [l for l in literals if l.startswith('not_')]
+            literals = [l for l in literals if not l.startswith('not_')]
+
+        positive_literals = set(literals)
+        negative_literals = set(negative_literals)
+        positive_literals_names = {l.split('(')[0] for l in positive_literals}
+        negative_literals_names = {l[4:].split('(')[0] for l in negative_literals}
 
         self.positive_literals = defaultdict(set)
         self.negative_literals = defaultdict(set)
@@ -51,6 +61,8 @@ class Observation:
         self.negative_literals[negative_literal[4:].split('(')[0]].remove(negative_literal)
 
     def __contains__(self, literal):
+        # A literal starting with not_ is always considered negative. For predicates whose name starts with not_, look up
+        # positive_literals and negative_literals instead
         if literal.startswith('not_'):
             return literal in self.negative_literals[literal[4:].split('(')[0]]
         else:
