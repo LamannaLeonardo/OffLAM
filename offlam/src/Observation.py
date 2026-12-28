@@ -35,7 +35,7 @@ class Observation:
         neg_literals = [p[4:] for p in negative_literals]
         neg_literals = ["(not ({} {}))".format(p.split('(')[0], " ".join(p.split('(')[1][:-1].split(',')))
                         if len([o for o in p.split('(')[1][:-1].split(',') if o != '']) > 0
-                        else "({})".format(p.split('(')[0].strip())
+                        else "(not ({}))".format(p.split('(')[0].strip())
                         for p in neg_literals]
 
         return " ".join(sorted(pos_literals) + sorted(neg_literals))
