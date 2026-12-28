@@ -773,8 +773,7 @@ class Learner:
                 operator.add_eff_neg_cert(effect_neg_param)
 
                 # Add grounded certain negative effect on all ground actions computed by instantiating the operator
-                [a.add_eff_neg_cert(self.ground_lifted_atom(a.params_bind, effect_neg_param))
-                 for a in ground_actions]
+                [self.add_ground_eff_neg_cert(operator, a, effect_neg_param) for a in ground_actions]
 
 
             ######################################################################################################
@@ -949,7 +948,7 @@ class Learner:
             next_observation = trace.observations[i + 1]
 
             if type(prev_action) == Action:
-                self.complete_trace_with_effects_certain(prev_action, next_observation)
+                self.complete_trace_with_effects_certain(action_model, prev_action, next_observation)
                 self.complete_trace_with_precs_certain(action_model, prev_action, prev_observation)
                 self.complete_forward_inertia(prev_observation, prev_action, next_observation)
                 self.complete_backward_inertia(prev_observation, prev_action, next_observation)
@@ -1365,10 +1364,38 @@ class Learner:
                     # Add grounded certain negative effect on all ground actions computed by instantiating the operator
                     ground_actions = action_model.ground_actions[operator.operator_name]
                     for a in ground_actions:
-                        ground_eff_neg = self.ground_lifted_atom(a.params_bind, effect_neg_param)
-                        a.add_eff_neg_cert(ground_eff_neg)
+                        self.add_ground_eff_neg_cert(operator, a, effect_neg_param)
 
-    def complete_trace_with_effects_certain(self, prev_action, next_observation):
+    def is_uncertain_eff_pos(self, operator, ground_action, ground_eff_neg):
+        """
+        Check if a certain negative effect of a ground action may also be a positive effect of the same action. This is
+        possible only if the action has repeated objects, e.g. given the action move(disk1,peg1,peg1), the certain
+        negative effect on(?param_1,?param_2) and the uncertain positive effect on(?param_1,?param_3) are both grounded
+        to on(disk1,peg1), which is true after the action if the positive effect is a real one.
+        """
+        if len(set(ground_action.parameters)) == len(ground_action.parameters):
+            return False
+
+        return any(e in operator.eff_pos_uncert and e not in operator.eff_neg_cert
+                   for e in self.lift_ground_atoms(ground_action, [ground_eff_neg]))
+
+    def add_ground_eff_neg_cert(self, operator, ground_action, lifted_eff_neg):
+        """
+        Add a certain negative effect to a ground action, without removing the same atom from the uncertain positive
+        effects when it is also the grounding of another uncertain positive effect of the operator.
+        """
+        ground_eff_neg = self.ground_lifted_atom(ground_action.params_bind, lifted_eff_neg)
+        keep_eff_pos_uncert = (ground_eff_neg in ground_action.eff_pos_uncert
+                               and self.is_uncertain_eff_pos(operator, ground_action, ground_eff_neg))
+
+        ground_action.add_eff_neg_cert(ground_eff_neg)
+
+        if keep_eff_pos_uncert:
+            ground_action.eff_pos_uncert.add(ground_eff_neg)
+
+    def complete_trace_with_effects_certain(self, action_model, prev_action, next_observation):
+
+        operator = next((o for o in action_model.operators if o.operator_name == prev_action.operator_name), None)
 
         for ground_eff_pos in prev_action.eff_pos_cert:
 
@@ -1384,6 +1411,11 @@ class Learner:
                 next_observation.add_positive(ground_eff_pos)
 
         for ground_eff_neg in prev_action.eff_neg_cert:
+
+            # The atom may be true in the next state, since positive effects have priority over negative ones
+            if self.is_uncertain_eff_pos(operator, prev_action, ground_eff_neg):
+                continue
+
             if f"not_{ground_eff_neg}" not in next_observation:
                 # Check inconsistent effects due to ambiguous parameters binding, e.g. in the hanoi domain,
                 # action move(disk1,peg1,peg1) generates the inconsistent literals not_on(disk1, peg1)
