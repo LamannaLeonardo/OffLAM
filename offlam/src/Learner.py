@@ -327,8 +327,10 @@ class Learner:
             for s in states:
                 neg_literals = [e.strip()[1:-1].replace('not', '', 1).strip() for e in re.findall(r"\(not[^)]*\)\)", s)
                                   if not len(e.replace('(and', '').replace(')', '').strip()) == 0]
+                # Set of negative literals, for a constant-time membership test on states with many literals
+                neg_literals_set = set(neg_literals)
                 pos_literals = [e.strip() for e in re.findall(r"\([^()]*\)", s)
-                                  if e not in neg_literals and not len(e.replace('(and', '').replace(')', '').strip()) == 0]
+                                  if e not in neg_literals_set and not len(e.replace('(and', '').replace(')', '').strip()) == 0]
                 pos_literals = [f"{l.strip()[1:-1].split()[0]}({f','.join([o for o in l.strip()[1:-1].split()[1:] if o != ''])})"
                                 for l in pos_literals]
                 neg_literals = [f"not_{l.strip()[1:-1].split()[0]}({f','.join([o for o in l.strip()[1:-1].split()[1:] if o != ''])})"
